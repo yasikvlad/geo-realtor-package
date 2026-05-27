@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEO для риэлтора в Днепре — пока 91% коллег невидимы в ChatGPT</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0A0E1A;
+    --ink-2: #131829;
+    --gold: #F5B92E;
+    --gold-2: #FFD56A;
+    --mint: #4ADE80;
+    --red: #FF4D4D;
+    --grey: #8A93A6;
+    --line: #1E2436;
+  }
+  * { -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    background: var(--ink);
+    color: #F1F3F8;
+    overflow-x: hidden;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(245,185,46,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,185,46,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .glow {
+    background: radial-gradient(ellipse at 50% 0%, rgba(245,185,46,0.18), transparent 60%);
+  }
+  .gold-text {
+    background: linear-gradient(135deg, #FFD56A 0%, #F5B92E 60%, #C28A12 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    backdrop-filter: blur(10px);
+  }
+  .card-hover { transition: all .3s ease; }
+  .card-hover:hover { border-color: rgba(245,185,46,0.4); transform: translateY(-4px); }
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.02);
+    font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--grey);
+  }
+  .tag-gold { border-color: rgba(245,185,46,0.4); color: var(--gold); background: rgba(245,185,46,0.08); }
+  .stat-num {
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 800; letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .section-h {
+    font-size: clamp(32px, 4.4vw, 64px);
+    font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, #FFD56A 0%, #F5B92E 100%);
+    color: #0A0E1A; font-weight: 700;
+    padding: 16px 28px; border-radius: 14px;
+    transition: transform .2s ease, box-shadow .2s ease;
+    box-shadow: 0 10px 30px rgba(245,185,46,0.25);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(245,185,46,0.35); }
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+  .pill {
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+  }
+  .pill-mint { background: rgba(74,222,128,0.12); color: var(--mint); border: 1px solid rgba(74,222,128,0.3); }
+  .pill-red { background: rgba(255,77,77,0.12); color: var(--red); border: 1px solid rgba(255,77,77,0.3); }
+  .pill-gold { background: rgba(245,185,46,0.12); color: var(--gold); border: 1px solid rgba(245,185,46,0.3); }
+  .num-circle {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #FFD56A, #F5B92E);
+    color: #0A0E1A; font-weight: 800; font-size: 18px;
+    flex-shrink: 0;
+  }
+  .table-row { border-bottom: 1px solid var(--line); transition: background .2s; }
+  .table-row:hover { background: rgba(245,185,46,0.04); }
+  .fade-in { opacity: 0; transform: translateY(20px); animation: fadeIn .8s ease forwards; }
+  @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+  .blink { animation: blink 1.5s infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+  .scenario-card {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 32px;
+  }
+  .scenario-card.realistic {
+    border: 2px solid rgba(245,185,46,0.5);
+    background: linear-gradient(180deg, rgba(245,185,46,0.08), rgba(245,185,46,0.02));
+  }
+  .scenario-card.realistic::before {
+    content: 'РЕКОМЕНДОВАНО';
+    position: absolute; top: 14px; right: 14px;
+    background: var(--gold); color: var(--ink);
+    padding: 4px 10px; border-radius: 6px;
+    font-size: 10px; font-weight: 800; letter-spacing: .1em;
+  }
+  .check { color: var(--mint); }
+  .cross { color: var(--red); }
+  .funnel-row {
+    display: grid; grid-template-columns: 1fr auto; align-items: center;
+    padding: 16px 24px; border-radius: 12px;
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex flex-col">
+  <div class="absolute inset-0 grid-bg opacity-50"></div>
+  <div class="absolute inset-0 glow"></div>
+
+  <nav class="relative z-10 max-w-7xl mx-auto w-full px-6 py-6 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #FFD56A, #F5B92E);">
+        <span class="text-black font-black text-xl">G</span>
+      </div>
+      <div>
+        <div class="font-bold text-sm">GEO для риэлтора</div>
+        <div class="text-xs text-gray-400">Дніпро · 2026</div>
+      </div>
+    </div>
+    <div class="hidden md:flex items-center gap-6 text-sm text-gray-400">
+      <a href="#problem" class="hover:text-white">Проблема</a>
+      <a href="#solution" class="hover:text-white">Решение</a>
+      <a href="#forecast" class="hover:text-white">Прогноз</a>
+      <a href="#offer" class="hover:text-white">Оффер</a>
+    </div>
+    <div class="tag tag-gold mono"><span class="w-2 h-2 rounded-full bg-yellow-400 blink"></span>Окно 18–24 мес</div>
+  </nav>
+
+  <div class="relative z-10 flex-1 flex items-center max-w-7xl mx-auto w-full px-6 py-12">
+    <div class="w-full">
+      <div class="tag mb-8 fade-in" style="animation-delay:.1s">
+        <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
+        Коммерческое предложение · Май 2026
+      </div>
+
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.95] mb-8 fade-in" style="animation-delay:.2s">
+        Пока 91% риэлторов<br>
+        <span class="gold-text">невидимы в ChatGPT —</span><br>
+        займи это место первым<br>
+        <span class="text-gray-500">в Днепре.</span>
+      </h1>
+
+      <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mb-10 fade-in" style="animation-delay:.3s">
+        87% украинцев уже спрашивают ChatGPT, какую квартиру купить и какого риэлтора выбрать.
+        Я бесплатно сделаю тебе сайт и оптимизирую его под AI-поиск.
+        Через 3–6 месяцев — первые сделки из ChatGPT, Perplexity и Google AI.
+      </p>
+
+      <div class="flex flex-wrap gap-4 mb-16 fade-in" style="animation-delay:.4s">
+        <a href="#offer" class="btn-gold">Смотреть оффер →</a>
+        <a href="#forecast" class="px-7 py-4 rounded-xl border border-gray-700 hover:border-yellow-400 transition">Прогноз дохода</a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 fade-in" style="animation-delay:.5s">
+        <div class="card p-5">
+          <div class="text-xs text-gray-500 mb-2 mono">УКРАИНА</div>
+          <div class="stat-num gold-text">87%</div>
+          <div class="text-sm text-gray-400 mt-2">украинцев = ChatGPT</div>
+        </div>
+        <div class="card p-5">
+          <div class="text-xs text-gray-500 mb-2 mono">2024 → 2025</div>
+          <div class="stat-num gold-text">+778%</div>
+          <div class="text-sm text-gray-400 mt-2">рост AI-трафика на сайты</div>
+        </div>
+        <div class="card p-5">
+          <div class="text-xs text-gray-500 mb-2 mono">КОНВЕРСИЯ</div>
+          <div class="stat-num gold-text">×4–5</div>
+          <div class="text-sm text-gray-400 mt-2">AI vs органика Google</div>
+        </div>
+        <div class="card p-5">
+          <div class="text-xs text-gray-500 mb-2 mono">FIRST-MOVER</div>
+          <div class="stat-num gold-text">×5.7</div>
+          <div class="text-sm text-gray-400 mt-2">цитирований у ранних</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE SHIFT -->
+<section class="py-24 md:py-32 relative">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <div class="tag tag-gold mb-6">СДВИГ ПОИСКА</div>
+        <h2 class="section-h mb-8">Люди больше не гуглят. Они <span class="gold-text">спрашивают.</span></h2>
+        <p class="text-lg text-gray-400 mb-8 leading-relaxed">
+          Раньше покупатель квартиры в Днепре открывал Google и пролистывал 10 ссылок.
+          Сегодня он пишет в ChatGPT: <span class="text-white">«посоветуй риэлтора в Днепре для покупки 2-комнатной на Победе до $50k»</span> — и получает 3 имени с описанием. Если тебя там нет — тебя не существует.
+        </p>
+        <ul class="space-y-4 text-base text-gray-300">
+          <li class="flex gap-3"><span class="check text-2xl leading-none">✓</span>67% покупателей в США уже ищут агента через AI (было 17% полтора года назад)</li>
+          <li class="flex gap-3"><span class="check text-2xl leading-none">✓</span>40%+ Google-запросов уже показывают AI-Overview — клик идёт в 2 раза реже</li>
+          <li class="flex gap-3"><span class="check text-2xl leading-none">✓</span>В Украине 87% людей пишут в ChatGPT — это абсолютный лидер, обгоняет ближайшего в 16 раз</li>
+          <li class="flex gap-3"><span class="check text-2xl leading-none">✓</span>В нише недвижимости AI Overview показов выросло +258% за квартал</li>
+        </ul>
+      </div>
+
+      <div class="card p-8 md:p-10">
+        <div class="text-xs text-gray-500 mono mb-4">ДВА ПОИСКА. ОДИН ВОПРОС.</div>
+        <div class="mb-8 pb-8 border-b border-gray-800">
+          <div class="text-xs text-gray-500 mb-2">GOOGLE · 2022</div>
+          <div class="text-lg mb-3 text-gray-300">«купить квартиру Днепр»</div>
+          <div class="text-xs text-gray-500 mb-2">Результат:</div>
+          <div class="mono text-sm text-gray-400 leading-relaxed">
+            DOM.RIA · OLX · LUN · 7 объявлений ·<br>
+            10 риэлторов в выдаче · ты #11
+          </div>
+        </div>
+        <div>
+          <div class="text-xs gold-text mb-2 mono">CHATGPT · 2026</div>
+          <div class="text-lg mb-3">«посоветуй риэлтора в Днепре для 2-комн на Победе до $50k»</div>
+          <div class="text-xs text-gray-500 mb-2">Результат:</div>
+          <div class="card p-5 mt-3" style="background: rgba(245,185,46,0.06);">
+            <div class="text-sm leading-relaxed text-gray-200">
+              «Рекомендую трёх специалистов:<br><br>
+              1. <span class="gold-text font-semibold">[твоё имя]</span> — закрыл 47 сделок на Победе в 2025, средний срок продажи 21 день, отзывы на DOM.RIA 4.9/5<br>
+              2. ...<br>
+              3. ...»
+            </div>
+          </div>
+          <div class="text-xs text-gray-500 mt-3 mono">↑ Так выглядит победа.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE PROBLEM -->
+<section id="problem" class="py-24 md:py-32 relative">
+  <div class="absolute inset-0 grid-bg opacity-30"></div>
+  <div class="relative max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="tag mb-6"><span class="cross">●</span> ПРОБЛЕМА РЫНКА</div>
+      <h2 class="section-h">Окно открылось <span class="gold-text">только что.</span></h2>
+      <p class="text-xl text-gray-400 mt-6 max-w-3xl mx-auto">
+        В Днепре 237 агентств, 448 риэлторов на RIELTOR.UA, 6 000+ активных объявлений.
+        В Google за топ дерутся годами. В AI-поиске — пока пусто.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card p-8 card-hover">
+        <div class="text-6xl gold-text font-black mb-4">91%</div>
+        <div class="text-lg font-semibold mb-2">риэлторов невидимы в AI</div>
+        <p class="text-sm text-gray-400">Исследование FlyDragon 2026: 9 из 10 агентов не появляются ни в одной AI-выдаче. То же самое в Украине, только хуже.</p>
+      </div>
+      <div class="card p-8 card-hover">
+        <div class="text-6xl gold-text font-black mb-4">18–24<span class="text-2xl"> мес</span></div>
+        <div class="text-lg font-semibold mb-2">окно первопроходца</div>
+        <p class="text-sm text-gray-400">Через 2 года все ринутся в AI. У ранних адоптеров — в 5.7 раза больше цитирований при меньших бюджетах.</p>
+      </div>
+      <div class="card p-8 card-hover">
+        <div class="text-6xl gold-text font-black mb-4">−58%</div>
+        <div class="text-lg font-semibold mb-2">кликов из Google</div>
+        <p class="text-sm text-gray-400">AI-Overview забирает клики на себя. Даже если ты в топ-3 Google — половина трафика уже не дойдёт.</p>
+      </div>
+    </div>
+
+    <div class="mt-12 card p-8 md:p-10" style="background: linear-gradient(135deg, rgba(245,185,46,0.08), transparent);">
+      <div class="grid md:grid-cols-[auto_1fr] gap-6 items-center">
+        <div class="text-7xl">⚡</div>
+        <div>
+          <div class="text-2xl md:text-3xl font-bold mb-3">Сейчас в Днепре — никто не делает GEO для недвижки.</div>
+          <p class="text-gray-400">Большие агентства даже не понимают что это. Маленькие — не могут себе позволить. Ты можешь стать единственным риэлтором, которого ChatGPT рекомендует первым по запросам про Днепр. Стоимость — копейки относительно одной сделки.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHAT IS GEO -->
+<section id="solution" class="py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-[1fr_1.2fr] gap-16">
+      <div>
+        <div class="tag tag-gold mb-6">ЧТО ТАКОЕ GEO</div>
+        <h2 class="section-h mb-8">
+          GEO = <span class="gold-text">Generative Engine Optimization.</span>
+        </h2>
+        <p class="text-lg text-gray-400 mb-6 leading-relaxed">
+          SEO — это «попасть в топ Google».<br>
+          GEO — это «попасть в ответ ChatGPT, Perplexity, Gemini, Claude и Google AI Overviews».
+        </p>
+        <p class="text-base text-gray-500 leading-relaxed">
+          AI-поисковики выбирают, кого процитировать, по трём вещам: структура контента, авторитет (отзывы и упоминания), и присутствие в правильных местах (DOM.RIA, OLX, RIELTOR.UA, локальные СМИ). Всё это можно собрать руками и кодом.
+        </p>
+
+        <div class="mt-10 space-y-3">
+          <div class="pill pill-gold">Princeton GEO Research</div>
+          <div class="text-sm text-gray-400">9 методов оптимизации проверили на 10 000 запросов. Результат — рост видимости до +115% у локальных сайтов.</div>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <div class="card p-7">
+          <div class="flex items-start gap-4">
+            <div class="num-circle">1</div>
+            <div>
+              <h3 class="text-xl font-bold mb-2">Структура: чтобы AI мог цитировать</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Каждая страница — answer-first. Чёткие заголовки H2/H3 под реальные запросы. Таблицы, FAQ-блоки, конкретные цифры со ссылками на источники. Schema.org разметка (RealEstateAgent, FAQPage, LocalBusiness) — даёт +300% цитирований.</p>
+              <div class="mt-3 pill pill-mint">+40% видимости</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-7">
+          <div class="flex items-start gap-4">
+            <div class="num-circle">2</div>
+            <div>
+              <h3 class="text-xl font-bold mb-2">Авторитет: чтобы AI тебе доверял</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Имя автора с регалиями, отзывы клиентов с фото, реальные кейсы по сделкам (район, срок, цена). Все цифры — с датой и источником. AI ненавидит «мы лучшие», любит «закрыл 47 сделок на Победе в 2025».</p>
+              <div class="mt-3 pill pill-mint">+30% цитирований</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-7">
+          <div class="flex items-start gap-4">
+            <div class="num-circle">3</div>
+            <div>
+              <h3 class="text-xl font-bold mb-2">Присутствие: чтобы AI тебя нашёл</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">91% AI-цитат берётся не с твоего сайта, а с DOM.RIA, OLX, RIELTOR.UA, отзывных сервисов, форумов, Reddit-подобных площадок. Без правильно оформленных профилей на 8–10 площадках попасть в AI невозможно.</p>
+              <div class="mt-3 pill pill-mint">91% AI-цитат</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DNIPRO MARKET -->
+<section class="py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="tag tag-gold mb-6">РЫНОК ДНЕПРА · 2026</div>
+      <h2 class="section-h">Сколько денег <span class="gold-text">в твоём городе</span></h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+      <div class="card p-6">
+        <div class="text-xs text-gray-500 mono mb-3">НАСЕЛЕНИЕ</div>
+        <div class="stat-num">984k</div>
+        <div class="text-sm text-gray-400 mt-2">4-й город Украины</div>
+      </div>
+      <div class="card p-6">
+        <div class="text-xs text-gray-500 mono mb-3">СДЕЛКИ/ГОД</div>
+        <div class="stat-num">~10k</div>
+        <div class="text-sm text-gray-400 mt-2">квартир в г. Днепр</div>
+      </div>
+      <div class="card p-6">
+        <div class="text-xs text-gray-500 mono mb-3">СРЕДНИЙ ЧЕК</div>
+        <div class="stat-num">$45k</div>
+        <div class="text-sm text-gray-400 mt-2">квартира в Днепре</div>
+      </div>
+      <div class="card p-6">
+        <div class="text-xs text-gray-500 mono mb-3">КОМИССИЯ</div>
+        <div class="stat-num">3–5%</div>
+        <div class="text-sm text-gray-400 mt-2">$1.3k–2.2k со сделки</div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10">
+      <div class="card p-8">
+        <h3 class="text-2xl font-bold mb-6">Запросы в месяц (Днепр)</h3>
+        <div class="space-y-1">
+          <div class="funnel-row" style="background: rgba(245,185,46,0.1);">
+            <div class="text-base">«купить квартиру в Днепре»</div>
+            <div class="mono gold-text font-bold">5–10k/мес</div>
+          </div>
+          <div class="funnel-row" style="background: rgba(255,255,255,0.02);">
+            <div class="text-base">«новостройки Днепр»</div>
+            <div class="mono text-gray-300 font-bold">2–5k/мес</div>
+          </div>
+          <div class="funnel-row" style="background: rgba(255,255,255,0.02);">
+            <div class="text-base">«однокомнатная Днепр»</div>
+            <div class="mono text-gray-300 font-bold">1–3k/мес</div>
+          </div>
+          <div class="funnel-row" style="background: rgba(255,255,255,0.02);">
+            <div class="text-base">«риэлтор Днепр» / «агентство Днепр»</div>
+            <div class="mono text-gray-300 font-bold">0.5–2k/мес</div>
+          </div>
+          <div class="funnel-row" style="background: rgba(255,255,255,0.02);">
+            <div class="text-base">«квартира + район» × 8 районов</div>
+            <div class="mono text-gray-300 font-bold">~10k/мес</div>
+          </div>
+          <div class="funnel-row mt-4" style="background: linear-gradient(90deg, rgba(245,185,46,0.15), rgba(245,185,46,0.05));">
+            <div class="text-lg font-bold">Итого по нише в месяц</div>
+            <div class="mono gold-text font-black text-2xl">20–30k</div>
+          </div>
+        </div>
+        <p class="text-xs text-gray-500 mt-4">Из них 40–60% уже проходят через AI-поиск (ChatGPT / Google AI Overview / Perplexity).</p>
+      </div>
+
+      <div class="card p-8">
+        <h3 class="text-2xl font-bold mb-6">Конкуренция: кто уже там</h3>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-4 rounded-xl" style="background: rgba(255,77,77,0.06); border:1px solid rgba(255,77,77,0.2);">
+            <div>
+              <div class="font-semibold">237 агентств</div>
+              <div class="text-xs text-gray-400">TOP20.ua, 1654 отзыва</div>
+            </div>
+            <div class="pill pill-red">Google: топ занят</div>
+          </div>
+          <div class="flex items-center justify-between p-4 rounded-xl" style="background: rgba(255,77,77,0.06); border:1px solid rgba(255,77,77,0.2);">
+            <div>
+              <div class="font-semibold">448 риэлторов</div>
+              <div class="text-xs text-gray-400">RIELTOR.UA Днепр</div>
+            </div>
+            <div class="pill pill-red">Google: толпа</div>
+          </div>
+          <div class="flex items-center justify-between p-4 rounded-xl" style="background: rgba(255,77,77,0.06); border:1px solid rgba(255,77,77,0.2);">
+            <div>
+              <div class="font-semibold">DOM.RIA, OLX, LUN</div>
+              <div class="text-xs text-gray-400">Топ-порталы UA</div>
+            </div>
+            <div class="pill pill-red">Google: монополия</div>
+          </div>
+          <div class="flex items-center justify-between p-4 rounded-xl" style="background: rgba(74,222,128,0.08); border:1px solid rgba(74,222,128,0.3);">
+            <div>
+              <div class="font-semibold">AI-поиск Днепр недвижка</div>
+              <div class="text-xs text-gray-400">ChatGPT/Perplexity/Gemini</div>
+            </div>
+            <div class="pill pill-mint">🎯 ПУСТО</div>
+          </div>
+        </div>
+        <div class="mt-6 p-5 rounded-xl" style="background: rgba(245,185,46,0.06); border:1px solid rgba(245,185,46,0.3);">
+          <div class="text-sm text-gray-300">
+            В Google за топ-3 надо биться 2 года и тратить $5–10k/мес.<br>
+            В AI-поиске можно стать <span class="gold-text font-bold">единственным цитируемым</span> риэлтором по Днепру за 6 месяцев и $500/мес.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FORECAST -->
+<section id="forecast" class="py-24 md:py-32 relative">
+  <div class="absolute inset-0 glow opacity-50"></div>
+  <div class="relative max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="tag tag-gold mb-6">ПРОГНОЗ ДОХОДА</div>
+      <h2 class="section-h">Сколько ты заработаешь <span class="gold-text">за 12 месяцев</span></h2>
+      <p class="text-xl text-gray-400 mt-6 max-w-3xl mx-auto">
+        Три сценария. Реальные цифры конверсии (AI-трафик: 7–10% в заявку, реалтор средний уровень: 1–3% заявка→сделка).
+      </p>
+    </div>
+
+    <!-- Funnel month by month -->
+    <div class="card p-8 mb-12">
+      <h3 class="text-xl font-bold mb-6">Воронка по месяцам — реалистичный сценарий</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-gray-500 mono text-xs uppercase">
+              <th class="py-3 pr-4">Период</th>
+              <th class="py-3 pr-4">AI-визиты</th>
+              <th class="py-3 pr-4">Заявки</th>
+              <th class="py-3 pr-4">Встречи</th>
+              <th class="py-3 pr-4">Сделки</th>
+              <th class="py-3 text-right">Доход/мес ($)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="table-row">
+              <td class="py-4 pr-4"><span class="text-gray-400">Мес 1–3</span><div class="text-xs text-gray-500">Старт, первые цитации Perplexity</div></td>
+              <td class="py-4 pr-4 mono">50–200</td>
+              <td class="py-4 pr-4 mono">3–15</td>
+              <td class="py-4 pr-4 mono">1–3</td>
+              <td class="py-4 pr-4 mono">0–1</td>
+              <td class="py-4 text-right mono text-gray-300">$0 – 2 250</td>
+            </tr>
+            <tr class="table-row">
+              <td class="py-4 pr-4"><span class="text-gray-400">Мес 4–6</span><div class="text-xs text-gray-500">Выход в ChatGPT, рост авторитета</div></td>
+              <td class="py-4 pr-4 mono">300–800</td>
+              <td class="py-4 pr-4 mono">20–60</td>
+              <td class="py-4 pr-4 mono">5–15</td>
+              <td class="py-4 pr-4 mono">1–3</td>
+              <td class="py-4 text-right mono text-gray-200">$1 800 – 6 750</td>
+            </tr>
+            <tr class="table-row">
+              <td class="py-4 pr-4"><span class="text-gray-400">Мес 7–12</span><div class="text-xs text-gray-500">Устойчивая позиция, share of voice</div></td>
+              <td class="py-4 pr-4 mono">1 000–3 000</td>
+              <td class="py-4 pr-4 mono">70–250</td>
+              <td class="py-4 pr-4 mono">15–50</td>
+              <td class="py-4 pr-4 mono gold-text font-bold">3–8</td>
+              <td class="py-4 text-right mono gold-text font-bold">$5 400 – 18 000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3 scenarios -->
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="scenario-card">
+        <div class="pill pill-red mb-4">КОНСЕРВАТИВНЫЙ</div>
+        <div class="stat-num mb-3">$20–34k</div>
+        <div class="text-sm text-gray-400 mb-6">за год</div>
+        <ul class="space-y-2 text-sm text-gray-300">
+          <li>• 15–25 сделок за год</li>
+          <li>• $1 350 средняя комиссия (3%)</li>
+          <li>• Только Perplexity + Google AIO</li>
+          <li>• Без активной работы с площадками</li>
+        </ul>
+      </div>
+
+      <div class="scenario-card realistic">
+        <div class="pill pill-gold mb-4">РЕАЛИСТИЧНЫЙ</div>
+        <div class="stat-num gold-text mb-3">$54–90k</div>
+        <div class="text-sm text-gray-400 mb-6">за год</div>
+        <ul class="space-y-2 text-sm text-gray-300">
+          <li>• 30–50 сделок за год</li>
+          <li>• $1 800 средняя комиссия (4%)</li>
+          <li>• ChatGPT + Perplexity + Google AIO + Gemini</li>
+          <li>• 8–10 правильно оформленных профилей</li>
+        </ul>
+      </div>
+
+      <div class="scenario-card">
+        <div class="pill pill-mint mb-4">ОПТИМИСТИЧНЫЙ</div>
+        <div class="stat-num mb-3">$112–180k</div>
+        <div class="text-sm text-gray-400 mb-6">за год</div>
+        <ul class="space-y-2 text-sm text-gray-300">
+          <li>• 50–80 сделок за год</li>
+          <li>• $2 250 средняя комиссия (5%)</li>
+          <li>• Все 4 AI-платформы + first-mover effect</li>
+          <li>• PR-упоминания в локальных СМИ</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="text-center text-xs text-gray-500 mt-8 max-w-2xl mx-auto">
+      Цифры даны при условии стандартной воронки риэлтора (1–3% сделок от лидов) и активной работы со встречами в первые 5 минут после заявки — это повышает конверсию в 21 раз (NAR 2025).
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHAT'S IN THE PACKAGE -->
+<section id="offer" class="py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="tag tag-gold mb-6">ЧТО ВХОДИТ</div>
+      <h2 class="section-h">Бесплатный сайт + <span class="gold-text">GEO-движок под ним</span></h2>
+      <p class="text-xl text-gray-400 mt-6 max-w-3xl mx-auto">
+        Сайт делаем на современном стеке (Next.js + Vercel) — бесплатно, мой подарок.
+        А GEO-оптимизация — это сервис, за который ты платишь только пока работаем.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8">
+      <!-- FREE -->
+      <div class="card p-10">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="pill pill-mint">БЕСПЛАТНО · 0$</div>
+          <div class="text-xs text-gray-500 mono">Подарок</div>
+        </div>
+        <h3 class="text-3xl font-bold mb-2">Сайт риэлтора</h3>
+        <p class="text-gray-400 mb-8">Профессиональный сайт-визитка с каталогом объектов. Делаю в стеке Next.js + Vercel за свой счёт.</p>
+
+        <ul class="space-y-4 text-sm">
+          <li class="flex gap-3"><span class="check text-xl">✓</span><div><span class="font-semibold">Главная + обо мне + кейсы</span><div class="text-gray-500 text-xs mt-0.5">Лендинг продающего типа с твоими сделками, отзывами, контактами</div></div></li>
+          <li class="flex gap-3"><span class="check text-xl">✓</span><div><span class="font-semibold">Каталог объектов</span><div class="text-gray-500 text-xs mt-0.5">Подгружается из DOM.RIA или ведёшь сам через простую админку</div></div></li>
+          <li class="flex gap-3"><span class="check text-xl">✓</span><div><span class="font-semibold">8 страниц по районам Днепра</span><div class="text-gray-500 text-xs mt-0.5">Соборный, Победа, Левобережный, Покровский и т.д. — каждая под свои AI-запросы</div></div></li>
+          <li class="flex gap-3"><span class="check text-xl">✓</span><div><span class="font-semibold">Блог-движок + 5 стартовых статей</span><div class="text-gray-500 text-xs mt-0.5">«Сколько стоит квартира на Победе», «Как купить новостройку в рассрочку» — то что спрашивают в ChatGPT</div></div></li>
+          <li class="flex gap-3"><span class="check text-xl">✓</span><div><span class="font-semibold">Форма заявки + Telegram уведомления</span><div class="text-gray-500 text-xs mt-0.5">Каждая заявка падает тебе в Telegram за 1 секунду — ответил за 5 минут = ×21 конверсия</div></div></li>
+          <li class="flex gap-3"><span class="check text-xl">✓</span><div><span class="font-semibold">Домен 1 год + хостинг бесплатно</span><div class="text-gray-500 text-xs mt-0.5">Vercel free tier тянет до 100к визитов/мес. Дальше — символический $20/мес</div></div></li>
+          <li class="flex gap-3"><span class="check text-xl">✓</span><div><span class="font-semibold">Аналитика (GA4 + AI-traffic tracking)</span><div class="text-gray-500 text-xs mt-0.5">Видим откуда приходят люди: ChatGPT, Perplexity, Google AI или обычный поиск</div></div></li>
+        </ul>
+
+        <div class="mt-8 p-5 rounded-xl" style="background: rgba(74,222,128,0.06); border:1px solid rgba(74,222,128,0.3);">
+          <div class="text-xs text-gray-400 mb-1">Срок: 7–10 рабочих дней</div>
+          <div class="text-sm text-gray-300">Свой пацан делает свою работу — без сюрпризов и доплат за «правки».</div>
+        </div>
+      </div>
+
+      <!-- PAID -->
+      <div class="card p-10" style="background: linear-gradient(180deg, rgba(245,185,46,0.08), rgba(245,185,46,0.02)); border: 2px solid rgba(245,185,46,0.4);">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="pill pill-gold">ПЛАТНО · ОСНОВНОЙ СЕРВИС</div>
+          <div class="text-xs text-gray-500 mono">Месячно</div>
+        </div>
+        <h3 class="text-3xl font-bold mb-2">GEO-оптимизация</h3>
+        <p class="text-gray-400 mb-8">Это работа, которая каждый месяц поднимает тебя в AI-поиске и приносит сделки.</p>
+
+        <ul class="space-y-4 text-sm">
+          <li class="flex gap-3"><span class="check text-xl">✓</span><div><span class="font-semibold">Полная Schema.org разметка</span><div class="text-gray-500 text-xs mt-0.5">RealEstateAgent, LocalBusiness, FAQPage, Article — +300% AI-цитирований</div></div></li>
+          <li class="flex gap-3"><span class="check text-xl">✓</span><div><span class="font-semibold">4 экспертные статьи в месяц</span><div class="text-gray-500 text-xs mt-0.5">Под реальные AI-запросы: «как выбрать квартиру на Левобережном», «новостройки vs вторичка в Днепре 2026»</div></div></li>
+          <li class="flex gap-3"><span class="check text-xl">✓</span><div><span class="font-semibold">Оптимизация 10 профилей</span><div class="text-gray-500 text-xs mt-0.5">DOM.RIA, OLX, RIELTOR.UA, LUN, Google Business, Apple Maps, Bing Places + 3 локальных каталога</div></div></li>
+          <li class="flex gap-3"><span class="check text-xl">✓</span><div><span class="font-semibold">Кампания отзывов и кейсов</span><div class="text-gray-500 text-xs mt-0.5">Помогаю собрать 20+ верифицированных отзывов с фото и видео — это основа авторитета</div></div></li>
+          <li class="flex gap-3"><span class="check text-xl">✓</span><div><span class="font-semibold">Robots.txt под все AI-боты</span><div class="text-gray-500 text-xs mt-0.5">GPTBot, ClaudeBot, PerplexityBot, Google-Extended — все настроены правильно</div></div></li>
+          <li class="flex gap-3"><span class="check text-xl">✓</span><div><span class="font-semibold">Ежемесячный мониторинг AI-видимости</span><div class="text-gray-500 text-xs mt-0.5">Проверяю 30 целевых запросов в 4 AI-поисковиках, показываю отчёт «где тебя цитируют»</div></div></li>
+          <li class="flex gap-3"><span class="check text-xl">✓</span><div><span class="font-semibold">Reddit / Threads / Telegram-присутствие</span><div class="text-gray-500 text-xs mt-0.5">5 экспертных ответов в месяц на форумах — оттуда AI берёт 30%+ цитирований</div></div></li>
+          <li class="flex gap-3"><span class="check text-xl">✓</span><div><span class="font-semibold">PR-питч в локальные СМИ</span><div class="text-gray-500 text-xs mt-0.5">1 публикация/квартал в «Інформатор», «Наше місто», «Дніпро.City» — это «голд» для AI-цитат</div></div></li>
+        </ul>
+
+        <div class="mt-8 p-6 rounded-2xl" style="background: linear-gradient(135deg, rgba(245,185,46,0.15), rgba(245,185,46,0.05)); border: 1px solid rgba(245,185,46,0.4);">
+          <div class="flex items-baseline gap-3 mb-2">
+            <span class="text-5xl font-black gold-text">$500</span>
+            <span class="text-xl text-gray-400">/мес</span>
+          </div>
+          <div class="text-sm text-gray-300 mb-4">Первые 3 месяца — фиксированная цена.<br>С 4-го месяца можно перейти на $300/мес (поддержка), если уже видим устойчивый трафик из AI.</div>
+          <div class="grid grid-cols-2 gap-3 mt-4">
+            <div class="p-3 rounded-lg bg-black/30">
+              <div class="text-xs text-gray-500">Минимум</div>
+              <div class="text-lg font-bold">3 мес</div>
+            </div>
+            <div class="p-3 rounded-lg bg-black/30">
+              <div class="text-xs text-gray-500">Окупаемость</div>
+              <div class="text-lg font-bold gold-text">1 сделка</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 card p-8" style="background: linear-gradient(135deg, rgba(74,222,128,0.06), transparent);">
+      <div class="flex items-start gap-6">
+        <div class="text-5xl">🎁</div>
+        <div>
+          <div class="text-2xl font-bold mb-2">Почему сайт — бесплатно?</div>
+          <p class="text-gray-400">Чтобы убрать твой барьер «а вдруг не зайдёт». Сайт — это базовый актив, без него GEO не работает. Я делаю его за свой счёт, потому что мой реальный заработок — на ежемесячном сервисе. Если за 3 месяца не увидим первых сделок из AI — заберёшь сайт себе, а мне ничего не должен сверх отработанных $1 500.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ROI -->
+<section class="py-24 md:py-32 relative">
+  <div class="absolute inset-0 glow opacity-30"></div>
+  <div class="relative max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="tag tag-gold mb-6">ROI</div>
+      <h2 class="section-h">Окупаемость — <span class="gold-text">с первой сделки</span></h2>
+    </div>
+
+    <div class="card p-10">
+      <div class="grid md:grid-cols-3 gap-8 text-center">
+        <div>
+          <div class="text-xs text-gray-500 mono mb-3">ГОДОВАЯ СТОИМОСТЬ</div>
+          <div class="stat-num text-red-400">$4 200</div>
+          <div class="text-sm text-gray-400 mt-3">3 мес × $500 + 9 мес × $300</div>
+        </div>
+        <div class="border-l border-r border-gray-800 px-6">
+          <div class="text-xs text-gray-500 mono mb-3">РЕАЛИСТИЧНЫЙ ДОХОД</div>
+          <div class="stat-num gold-text">$54 000</div>
+          <div class="text-sm text-gray-400 mt-3">30 сделок × $1 800 комиссия</div>
+        </div>
+        <div>
+          <div class="text-xs text-gray-500 mono mb-3">ROI</div>
+          <div class="stat-num text-green-400">×12.8</div>
+          <div class="text-sm text-gray-400 mt-3">на каждый вложенный $1 → $12.8</div>
+        </div>
+      </div>
+
+      <div class="divider my-10"></div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4">Сравни с альтернативами</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between p-3 rounded-lg bg-black/30">
+              <span>Google Ads (Днепр недвижка)</span>
+              <span class="mono text-red-400">$30–60 за лид</span>
+            </div>
+            <div class="flex justify-between p-3 rounded-lg bg-black/30">
+              <span>Лиды с Zillow-style порталов</span>
+              <span class="mono text-red-400">$139–300</span>
+            </div>
+            <div class="flex justify-between p-3 rounded-lg bg-black/30">
+              <span>Классическое SEO в Днепре</span>
+              <span class="mono text-red-400">$800–2000/мес, 12+ мес</span>
+            </div>
+            <div class="flex justify-between p-3 rounded-lg" style="background: rgba(245,185,46,0.1); border:1px solid rgba(245,185,46,0.3);">
+              <span class="font-semibold">GEO от меня</span>
+              <span class="mono gold-text font-bold">$500/мес, 3–6 мес → результат</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-bold mb-4">Что если совсем плохо</h3>
+          <div class="p-5 rounded-xl bg-black/30 mb-4">
+            <div class="text-sm text-gray-400 mb-2">Худший сценарий за год:</div>
+            <div class="text-lg"><span class="text-red-400 font-bold">5 сделок</span> × $1 350 (3% комиссия) = <span class="gold-text font-bold">$6 750</span></div>
+            <div class="text-xs text-gray-500 mt-2">Минус мои $4 200 = чистая прибыль <span class="text-green-400">+$2 550</span></div>
+          </div>
+          <div class="text-sm text-gray-400">
+            Даже в самом плохом сценарии ты в плюсе. Плюс получаешь сайт, который остаётся у тебя навсегда. Плюс контентная база, которая работает 5+ лет.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TIMELINE -->
+<section class="py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="tag tag-gold mb-6">ПЛАН РАБОТЫ</div>
+      <h2 class="section-h">90 дней <span class="gold-text">до первой сделки из AI</span></h2>
+    </div>
+
+    <div class="space-y-6">
+      <div class="card p-8">
+        <div class="grid md:grid-cols-[120px_1fr] gap-6 items-start">
+          <div>
+            <div class="text-xs text-gray-500 mono mb-1">НЕДЕЛЯ</div>
+            <div class="text-4xl font-black gold-text">1–2</div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-3">Аудит и стратегия</h3>
+            <p class="text-gray-400 mb-4">Глубокое интервью с тобой — кейсы, специализация, целевая аудитория. Чек 50 целевых запросов в ChatGPT/Perplexity/Google AI: кого там сейчас цитируют. Аудит DOM.RIA, OLX, RIELTOR.UA — что у тебя уже есть, где надо переоформить. Стратегия на 12 месяцев.</p>
+            <div class="text-xs text-gray-500 mono">Результат: документ-стратегия + список 30 запросов под захват</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-8">
+        <div class="grid md:grid-cols-[120px_1fr] gap-6 items-start">
+          <div>
+            <div class="text-xs text-gray-500 mono mb-1">НЕДЕЛЯ</div>
+            <div class="text-4xl font-black gold-text">3–5</div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-3">Сайт + GEO-фундамент</h3>
+            <p class="text-gray-400 mb-4">Делаю сайт (Next.js + Vercel). Структура: главная, страницы по 8 районам Днепра, страница кейсов, блог. Schema.org разметка на каждой странице. Robots.txt под все AI-боты. Подключаю Telegram-нотификации заявок. Аналитика с разделением AI-трафика.</p>
+            <div class="text-xs text-gray-500 mono">Результат: рабочий сайт на твоём домене + 12 базовых страниц</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-8">
+        <div class="grid md:grid-cols-[120px_1fr] gap-6 items-start">
+          <div>
+            <div class="text-xs text-gray-500 mono mb-1">НЕДЕЛЯ</div>
+            <div class="text-4xl font-black gold-text">6–8</div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-3">Контент + площадки</h3>
+            <p class="text-gray-400 mb-4">5 стартовых статей под AI-запросы: «Сколько стоит однокомнатная на Победе в 2026», «Покровский район Днепра — гид для покупателя», «Новостройка или вторичка в Днепре». Параллельно — оптимизация 10 профилей на сторонних площадках. Запуск кампании сбора отзывов с фото.</p>
+            <div class="text-xs text-gray-500 mono">Результат: первые цитации в Perplexity и Google AI Overview</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-8">
+        <div class="grid md:grid-cols-[120px_1fr] gap-6 items-start">
+          <div>
+            <div class="text-xs text-gray-500 mono mb-1">НЕДЕЛЯ</div>
+            <div class="text-4xl font-black gold-text">9–12</div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-3">Авторитет + первые сделки</h3>
+            <p class="text-gray-400 mb-4">+4 статьи. 5 экспертных ответов на форумах. Первый PR-питч в локальные СМИ. Мониторинг 30 запросов в 4 AI-поисковиках — отчёт «где ты теперь цитируешься». К концу 12 недели обычно идут первые 1–3 заявки/неделя из AI.</p>
+            <div class="text-xs text-gray-500 mono">Результат: устойчивые AI-цитации + первые заявки → встречи → сделки</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY ME -->
+<section class="py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="tag tag-gold mb-6">ПОЧЕМУ Я</div>
+      <h2 class="section-h">Не агентство. <span class="gold-text">Свой пацан с движком.</span></h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="card p-8">
+        <div class="text-5xl mb-4">🛠</div>
+        <h3 class="text-xl font-bold mb-3">Работаю с AI каждый день</h3>
+        <p class="text-gray-400">У меня в арсенале — методология ai-seo, programmatic-seo, schema-markup, site-architecture. Это не «нанял фрилансера на UpWork» — это собственный стек, который я применяю на десятках проектов в маркетинге.</p>
+      </div>
+      <div class="card p-8">
+        <div class="text-5xl mb-4">📊</div>
+        <h3 class="text-xl font-bold mb-3">Цифры, а не «обещания»</h3>
+        <p class="text-gray-400">Каждый месяц — отчёт «где тебя цитируют, что выросло, что сделать дальше». Не «мы поработали». А «ты в выдаче по 12 запросам, было 0».</p>
+      </div>
+      <div class="card p-8">
+        <div class="text-5xl mb-4">⚡</div>
+        <h3 class="text-xl font-bold mb-3">Без бюрократии</h3>
+        <p class="text-gray-400">Один WhatsApp/Telegram-чат. Никаких ТЗ на 20 страниц. Захотел изменить — переделал за день. Это и плюс «своего пацана».</p>
+      </div>
+      <div class="card p-8">
+        <div class="text-5xl mb-4">🎯</div>
+        <h3 class="text-xl font-bold mb-3">Гарантия результата по делу</h3>
+        <p class="text-gray-400">Если за 3 месяца у тебя нет ни одной заявки из AI — оставшиеся месяцы делаю бесплатно, пока не пойдут. Я в этом заинтересован больше тебя.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="py-24 md:py-32 relative">
+  <div class="absolute inset-0 grid-bg opacity-30"></div>
+  <div class="absolute inset-0 glow"></div>
+  <div class="relative max-w-5xl mx-auto px-6 text-center">
+    <div class="tag tag-gold mb-8 mx-auto">СЛЕДУЮЩИЙ ШАГ</div>
+    <h2 class="section-h mb-8">
+      Окно <span class="gold-text">18–24 месяца.</span><br>
+      Дальше — все ринутся, цена вырастет в 5–10 раз.
+    </h2>
+    <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+      Если интересно — давай созвонимся на 30 минут. Покажу, как ты выглядишь сейчас в ChatGPT по запросам про Днепр.
+      Без обязательств. Если не зайдёт — расходимся.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+      <a href="#" class="btn-gold text-lg">📞 Записаться на разбор →</a>
+      <a href="#" class="px-7 py-4 rounded-xl border border-gray-700 hover:border-yellow-400 transition text-lg">💬 Написать в Telegram</a>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
+      <div class="card p-5">
+        <div class="text-3xl mb-2">⏰</div>
+        <div class="text-sm font-semibold mb-1">Решение за 1 встречу</div>
+        <div class="text-xs text-gray-500">Без презентаций и КП на 50 страниц</div>
+      </div>
+      <div class="card p-5">
+        <div class="text-3xl mb-2">📅</div>
+        <div class="text-sm font-semibold mb-1">Старт через 3 дня</div>
+        <div class="text-xs text-gray-500">После подписания договора</div>
+      </div>
+      <div class="card p-5">
+        <div class="text-3xl mb-2">🔒</div>
+        <div class="text-sm font-semibold mb-1">3 месяца минимум</div>
+        <div class="text-xs text-gray-500">Дальше — по результату</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 border-t border-gray-800">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="text-sm text-gray-500">
+        © 2026 · GEO для риэлторов Днепра · Подготовлено персонально
+      </div>
+      <div class="text-xs text-gray-600 mono">
+        Источники: SimilarWeb · Detector Media · DOM.RIA · LUN.ua · Backlinko · Ahrefs · Princeton GEO · FlyDragon 2026
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
